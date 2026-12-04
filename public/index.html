@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Border Annotator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="canvas-area">
+  <div id="toolbar">
+    <button id="load-btn">Load from Inbox</button>
+    <span class="hint">| scroll = zoom | drag scrollbars = pan | click = drop point | right-click = remove point | O/I/T/B = region | ← → = navigate</span>
+    <div class="spacer"></div>
+    <span class="hint" id="image-counter"></span>
+  </div>
+  <div id="canvas-wrap">
+    <div id="empty-state">
+      <div class="big-hint">No image loaded</div>
+      <div>Click "Load from Inbox" to start annotating</div>
+    </div>
+    <canvas id="canvas" style="display:none"></canvas>
+  </div>
+</div>
+
+<div id="side-panel">
+  <div id="panel-tabs">
+    <button class="active" data-tab="regions">Regions</button>
+    <button data-tab="form">Details</button>
+    <button data-tab="images">Images</button>
+  </div>
+  <div id="panel-content">
+
+    <div class="tab-panel" id="tab-regions">
+      <div style="font-size:12px;color:#888;margin-bottom:8px;">
+        Select a region, then click on the image to drop edge points.<br>
+        Mark 2 points per edge (start + end) for each border line.
+      </div>
+      <div id="region-list-items"></div>
+    </div>
+
+    <div class="tab-panel" id="tab-form" style="display:none">
+      <div id="point-display">No region selected</div>
+      <div id="form-content">
+        <div style="color:#666;text-align:center;padding:20px">
+          Select a region (left panel or keyboard shortcut)<br><br>
+          Then click on the image to drop points along its edges.
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-images" style="display:none">
+      <div id="image-list-items"></div>
+    </div>
+
+  </div>
+  <div id="export-bar">
+    <button id="save-btn">Save</button>
+    <button id="export-btn">Export All</button>
+    <button id="import-btn">Import</button>
+  </div>
+  <input type="file" id="annotation-loader" style="display:none">
+</div>
+
+<script src="annotator.js"></script>
+</body>
+</html>
